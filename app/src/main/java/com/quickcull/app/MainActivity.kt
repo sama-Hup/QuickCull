@@ -130,9 +130,10 @@ class MainActivity : AppCompatActivity() {
         rvThumbs.adapter = thumbAdapter
 
         photoViewer.onDoubleTapAt = { relX, relY ->
-            if (cropOverlay.visibility == View.VISIBLE) return@onDoubleTapAt
-            if (photoViewer.isOneToOneMode) exitOneToOneMode()
-            else enterOneToOneMode(relX, relY)
+            if (cropOverlay.visibility != View.VISIBLE) {
+                if (photoViewer.isOneToOneMode) exitOneToOneMode()
+                else enterOneToOneMode(relX, relY)
+            }
         }
 
         btnOpenFolder.setOnClickListener { launchMobileFileManager() }
